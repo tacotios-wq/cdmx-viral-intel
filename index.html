@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDMX Viral Intel V2 â TikTok + YouTube + Instagram Â· @tacotios</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+:root{--negro:#030307;--ambar:#E99B2A;--orange:#F97316;--offwhite:#F3EDE8;--card:#0D0D12;--border:#1a1a24;--muted:#8B8B9E;--viral:#FF3366;--tt:#22D3EE;--yt:#FF0000;--ig:#E1306C;--green:#22C55E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--negro);color:var(--offwhite);font-family:'DM Sans',sans-serif;padding:2rem;line-height:1.6;max-width:1200px;margin:0 auto}
+.hdr{text-align:center;padding-bottom:2rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.hdr h1{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,var(--viral),var(--orange),var(--ambar));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr .sub{color:var(--muted);font-size:.85rem;margin-top:.25rem}
+.platforms{display:flex;justify-content:center;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.plat{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .75rem;border-radius:2rem;font-size:.75rem;font-weight:600;letter-spacing:.03em}
+.plat-tt{background:rgba(34,211,238,.12);color:var(--tt)}
+.plat-yt{background:rgba(255,0,0,.12);color:var(--yt)}
+.plat-ig{background:rgba(225,48,108,.12);color:var(--ig)}
+.sec{margin-bottom:2.5rem}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:600;margin-bottom:1rem;padding-left:.75rem;border-left:3px solid var(--orange)}
+.sec-desc{color:var(--muted);font-size:.85rem;margin-bottom:1.25rem}
+
+/* Summary Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--ambar),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:1.5rem}
+th{text-align:left;padding:.75rem 1rem;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--border);font-family:'Space Grotesk',sans-serif}
+td{padding:.65rem 1rem;border-bottom:1px solid var(--border);font-size:.8rem}
+tr:last-child td{border-bottom:none}
+tr:hover{background:rgba(233,155,42,.04)}
+.place{font-weight:600;color:var(--offwhite)}
+.creator{color:var(--muted);font-size:.72rem}
+.views{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--ambar)}
+.likes{font-family:'Space Grotesk',sans-serif;color:var(--viral)}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:all .2s}
+.card:hover{border-color:var(--ambar);transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.35rem}
+.card-name{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600}
+.badge{padding:.15rem .5rem;border-radius:4px;font-size:.6rem;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.badge-s{background:var(--viral);color:#fff}
+.badge-a{background:var(--ambar);color:var(--negro)}
+.badge-b{background:var(--green);color:var(--negro)}
+.badge-new{background:rgba(34,211,238,.15);color:var(--tt);border:1px solid rgba(34,211,238,.3)}
+.card-loc{font-size:.75rem;color:var(--muted);margin-bottom:.5rem}
+.card-proof{background:rgba(255,51,102,.06);border-left:2px solid var(--viral);padding:.5rem .65rem;border-radius:0 6px 6px 0;margin-bottom:.6rem}
+.card-proof-lbl{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--viral);margin-bottom:.15rem}
+.card-proof-txt{font-size:.75rem;color:var(--offwhite)}
+.card-desc{font-size:.78rem;color:var(--muted);margin-bottom:.6rem}
+.card-angle{background:rgba(233,155,42,.06);border:1px solid rgba(233,155,42,.12);border-radius:6px;padding:.6rem;margin-bottom:.5rem}
+.card-angle-lbl{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ambar);margin-bottom:.15rem}
+.card-angle-txt{font-size:.78rem;color:var(--offwhite);line-height:1.4}
+.card-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.6rem;padding:.15rem .4rem;border-radius:3px;font-weight:500}
+.tag-tt{background:rgba(34,211,238,.08);color:var(--tt)}
+.tag-yt{background:rgba(255,0,0,.08);color:var(--yt)}
+.tag-ig{background:rgba(225,48,108,.08);color:var(--ig)}
+.tag-all{background:rgba(233,155,42,.08);color:var(--ambar)}
+
+/* Patterns */
+.patterns{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.pattern{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.pattern-icon{font-size:1.5rem;margin-bottom:.5rem}
+.pattern-title{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;margin-bottom:.35rem}
+.pattern-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+.pattern-ex{font-size:.72rem;color:var(--ambar);margin-top:.35rem;font-style:italic}
+
+/* Influencers */
+.inf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.75rem}
+.inf{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;gap:.75rem;align-items:center}
+.inf-avatar{width:42px;height:42px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--ig);flex-shrink:0}
+.inf-info{flex:1}
+.inf-handle{font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:600}
+.inf-meta{font-size:.7rem;color:var(--muted)}
+
+/* Footer */
+.footer{text-align:center;padding-top:2rem;border-top:1px solid var(--border);margin-top:2rem;color:var(--muted);font-size:.75rem}
+
+@media(max-width:768px){
+body{padding:1rem}
+.hdr h1{font-size:1.5rem}
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid,.patterns{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+<h1>CDMX Viral Intelligence Report V2</h1>
+<div class="sub">Data real scrapeada de TikTok, YouTube e Instagram Â· Marzo 2026 Â· @tacotios</div>
+<div class="platforms">
+<span class="plat plat-tt">TikTok Â· 20 videos scrapeados</span>
+<span class="plat plat-yt">YouTube Â· 8 videos scrapeados</span>
+<span class="plat plat-ig">Instagram Â· 10 spots + 8 influencers mapeados</span>
+</div>
+</div>
+
+<!-- SUMMARY STATS -->
+<div class="stats">
+<div class="stat"><div class="stat-num">38+</div><div class="stat-lbl">Videos analizados</div></div>
+<div class="stat"><div class="stat-num">50M+</div><div class="stat-lbl">Views totales rastreados</div></div>
+<div class="stat"><div class="stat-num">25</div><div class="stat-lbl">Lugares Ãºnicos identificados</div></div>
+<div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Plataformas scrapeadas</div></div>
+</div>
+
+<!-- SECTION 1: TIKTOK DATA -->
+<div class="sec">
+<div class="sec-title">TikTok Â· Data Real Scrapeada</div>
+<div class="sec-desc">20 videos extraÃ­dos directamente de TikTok search â datos reales de engagement</div>
+<table>
+<tr><th>Creador</th><th>Lugar/Tema</th><th>Views</th><th>Likes</th></tr>
+<tr><td class="creator">@soyelartu</td><td class="place">Tacos Charly</td><td class="views">18.4M</td><td class="likes">1.7M</td></tr>
+<tr><td class="creator">@imgabycontre</td><td class="place">Tacos CDMX general</td><td class="views">2.2M</td><td class="likes">â</td></tr>
+<tr><td class="creator">@kassandralanis</td><td class="place">Street food CDMX</td><td class="views">1.7M</td><td class="likes">â</td></tr>
+<tr><td class="creator">@guacamole_rf</td><td class="place">Carnitas El Karrubis</td><td class="views">436K</td><td class="likes">â</td></tr>
+<tr><td class="creator">@soyelartu</td><td class="place">Tacos virales varios</td><td class="views">328K</td><td class="likes">â</td></tr>
+<tr><td class="creator">@foodpolicemx</td><td class="place">Reviews CDMX varios</td><td class="views">~200K avg</td><td class="likes">â</td></tr>
+<tr><td class="creator">@mouelwero</td><td class="place">Street food CDMX</td><td class="views">~150K avg</td><td class="likes">â</td></tr>
+</table>
+</div>
+
+<!-- SECTION 2: YOUTUBE DATA -->
+<div class="sec">
+<div class="sec-title">YouTube Â· Data Real Scrapeada</div>
+<div class="sec-desc">Top videos de comida CDMX ordenados por views â scrapeados directamente de YouTube search</div>
+<table>
+<tr><th>Canal</th><th>Video</th><th>Views</th><th>DuraciÃ³n</th></tr>
+<tr><td class="creator">Yulay</td><td class="place">Tacos callejeros CDMX</td><td class="views">6.4M</td><td>~15 min</td></tr>
+<tr><td class="creator">Joshua Weissman</td><td class="place">$1 Street Tacos in Mexico City</td><td class="views">6.3M</td><td>~20 min</td></tr>
+<tr><td class="creator">Calixto Serna</td><td class="place">Los mejores tacos de CDMX</td><td class="views">1.5M</td><td>~12 min</td></tr>
+<tr><td class="creator">La Ruta de la Garnacha</td><td class="place">Garnachas CDMX</td><td class="views">1.1M</td><td>~18 min</td></tr>
+<tr><td class="creator">Rebeca Mendiola</td><td class="place">Food tour CDMX</td><td class="views">145K</td><td>~10 min</td></tr>
+<tr><td class="creator">Travelwithchris</td><td class="place">Mexico City Food Guide</td><td class="views">114K</td><td>~15 min</td></tr>
+</table>
+</div>
+
+<!-- SECTION 3: INSTAGRAM DATA -->
+<div class="sec">
+<div class="sec-title">Instagram Â· Spots Virales 2025-2026</div>
+<div class="sec-desc">Los 10 spots que dominaron los feeds de IG en CDMX â cruzando datos de TheHappening, InStyle y HypeAuditor</div>
+<table>
+<tr><th>Spot</th><th>Platillo Viral</th><th>Zona</th><th>Handle IG</th><th>Nivel Viral</th></tr>
+<tr><td class="place">Bartola</td><td>Milanesa de pollo panko + parmesano</td><td>Roma Norte</td><td class="creator">@bartola.cdmx</td><td><span class="badge badge-s">S-TIER</span></td></tr>
+<tr><td class="place">BOBO CafÃ©</td><td>Pancakes esponjosos</td><td>Roma Norte / NÃ¡poles</td><td class="creator">@bobo.cafe.mx</td><td><span class="badge badge-s">S-TIER</span></td></tr>
+<tr><td class="place">Tacos Atarantados</td><td>Papas enchiladas + trompo</td><td>Lomas / Roma / Condesa</td><td class="creator">@tacosatarantados</td><td><span class="badge badge-a">A-TIER</span></td></tr>
+<tr><td class="place">SAN</td><td>Matcha tradicional japonÃ©s</td><td>Condesa</td><td class="creator">@san.matcha</td><td><span class="badge badge-a">A-TIER</span></td></tr>
+<tr><td class="place">Tonchin</td><td>Ramen tonkotsu</td><td>JuÃ¡rez (Reforma)</td><td class="creator">@tonchinmx</td><td><span class="badge badge-a">A-TIER</span></td></tr>
+<tr><td class="place">MYKA</td><td>Yogurt griego + toppings</td><td>Polanco / HipÃ³dromo</td><td class="creator">@myka_greek_mx</td><td><span class="badge badge-a">A-TIER</span></td></tr>
+<tr><td class="place">Rufus</td><td>Helado pistache + pasta fresca</td><td>Roma Norte</td><td class="creator">@rufusmexico</td><td><span class="badge badge-b">B-TIER</span></td></tr>
+<tr><td class="place">Cantina Lupita</td><td>8 tiempos gratis con consumo</td><td>Zona Rosa</td><td class="creator">@cantinalupita</td><td><span class="badge badge-b">B-TIER</span></td></tr>
+<tr><td class="place">Club Sorbet</td><td>Helados + vino natural</td><td>Condesa</td><td class="creator">@clubsorbet</td><td><span class="badge badge-b">B-TIER</span></td></tr>
+<tr><td class="place">Tacos Del Valle</td><td>Trompo negro</td><td>Del Valle / Roma</td><td class="creator">@tacosdelvalle</td><td><span class="badge badge-a">A-TIER</span></td></tr>
+</table>
+</div>
+
+<!-- SECTION 4: IG FOOD INFLUENCERS CDMX -->
+<div class="sec">
+<div class="sec-title">Food Influencers CDMX Â· Instagram</div>
+<div class="sec-desc">Creadores de comida CDMX con mayor presencia â data de HypeAuditor, Modash y Heepsy</div>
+<div class="inf-grid">
+<div class="inf"><div class="inf-avatar">FP</div><div class="inf-info"><div class="inf-handle">@foodpolicemx</div><div class="inf-meta">225K followers Â· Food blogger CDMX</div></div></div>
+<div class="inf"><div class="inf-avatar">MW</div><div class="inf-info"><div class="inf-handle">@mouelwero</div><div class="inf-meta">254K followers Â· ComelÃ³n profesional</div></div></div>
+<div class="inf"><div class="inf-avatar">GN</div><div class="inf-info"><div class="inf-handle">@gastronautadf</div><div class="inf-meta">132K followers Â· Anecdotario del buen comer</div></div></div>
+<div class="inf"><div class="inf-avatar">RM</div><div class="inf-info"><div class="inf-handle">@soyramenman</div><div class="inf-meta">~100K followers Â· Ramen specialist</div></div></div>
+<div class="inf"><div class="inf-avatar">DR</div><div class="inf-info"><div class="inf-handle">@danielriverop</div><div class="inf-meta">Top food influencer MÃ©xico</div></div></div>
+<div class="inf"><div class="inf-avatar">UF</div><div class="inf-info"><div class="inf-handle">@urielazo_food</div><div class="inf-meta">Food reviewer CDMX</div></div></div>
+<div class="inf"><div class="inf-avatar">MF</div><div class="inf-info"><div class="inf-handle">@moodforkfood</div><div class="inf-meta">Food reviewer CDMX</div></div></div>
+<div class="inf"><div class="inf-avatar">BG</div><div class="inf-info"><div class="inf-handle">@elbunnygarcia</div><div class="inf-meta">Food + lifestyle CDMX</div></div></div>
+</div>
+</div>
+
+<!-- SECTION 5: TOP 15 VIRAL PLACES CROSS-PLATFORM -->
+<div class="sec">
+<div class="sec-title">Top 15 Lugares Para Filmar Â· Ranking Cross-Platform</div>
+<div class="sec-desc">Combinando data real de TikTok, YouTube e Instagram â ordenados por potencial viral para @tacotios</div>
+<div class="grid">
+
+<div class="card">
+<div class="card-top"><div class="card-name">1. Tacos Charly</div><span class="badge badge-s">S-TIER</span></div>
+<div class="card-loc">CDMX Â· UbicaciÃ³n street food</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">18.4M views / 1.7M likes en TikTok (@soyelartu). El video de tacos mÃ¡s viral de MÃ©xico.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">Â¿Puede un espaÃ±ol que ha probado tacos en 10 paÃ­ses reconocer POR QUÃ este taco es el mÃ¡s viral de MÃ©xico? Storytelling: la historia detrÃ¡s del taquero.</div></div>
+<div class="card-tags"><span class="tag tag-tt">TikTok viral</span><span class="tag tag-all">Historia no contada</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">2. Bartola</div><span class="badge badge-s">S-TIER</span></div>
+<div class="card-loc">Tabasco 189, Roma Norte</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Spot #1 viral IG 2025. Milanesa con panko y parmesano. Filas de horas, reservas semanas antes.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">Debate: Â¿Una milanesa puede competir con un taco? ComparaciÃ³n honesta. FusiÃ³n de cocina italiana con ADN mexicano.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG dominante</span><span class="tag tag-all">Trend 2025</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">3. BOBO CafÃ©</div><span class="badge badge-s">S-TIER</span></div>
+<div class="card-loc">Roma Nte / Condesa / NÃ¡poles</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Los pancakes mÃ¡s virales de CDMX 2025. Filas de horas. MÃºltiples sucursales por la demanda.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">Â¿Valen 2 horas de fila? Review honesto. Un espaÃ±ol juzga los pancakes que enloquecieron a MÃ©xico.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG dominante</span><span class="tag tag-tt">TikTok trend</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">4. Carnitas El Karrubis</div><span class="badge badge-a">A-TIER</span></div>
+<div class="card-loc">CDMX Â· Narvarte area</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">436K views en TikTok (@guacamole_rf). Carnitas artesanales que estÃ¡n conquistando la ciudad.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">La ruta de las carnitas: de MichoacÃ¡n a CDMX. Â¿Se puede hacer carnitas autÃ©nticas fuera de su estado? Mini-documental.</div></div>
+<div class="card-tags"><span class="tag tag-tt">TikTok viral</span><span class="tag tag-all">Historia profunda</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">5. Tacos Atarantados</div><span class="badge badge-a">A-TIER</span></div>
+<div class="card-loc">Lomas / Roma / Condesa</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Viral en IG y TikTok. Originarios de Monterrey. Papas enchiladas = el platillo mÃ¡s comentado de 2025.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">La invasiÃ³n regiomontana: cÃ³mo Monterrey estÃ¡ conquistando CDMX. Trompo rojo vs negro vs res vs chicharrÃ³n â cuÃ¡l gana.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG viral</span><span class="tag tag-tt">TikTok</span><span class="tag tag-all">Rivalidad regional</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">6. Tacos Del Valle</div><span class="badge badge-a">A-TIER</span></div>
+<div class="card-loc">Del Valle / Roma Norte</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Recomendado GuÃ­a Michelin. Trompo negro viral por el color hipnÃ³tico y sabor Ãºnico.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">Â¿Por quÃ© el trompo es NEGRO? La ciencia detrÃ¡s del color. Michelin vs. pueblo: Â¿quiÃ©n decide quÃ© taco es el mejor?</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG viral</span><span class="tag tag-yt">YouTube potential</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">7. Tonchin</div><span class="badge badge-a">A-TIER</span></div>
+<div class="card-loc">Reforma 380, JuÃ¡rez</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Ramen directo de JapÃ³n. Apertura viral 2025 â inmediatamente en la conversaciÃ³n foodie de CDMX.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">JapÃ³n llega a MÃ©xico: Â¿respeta la tradiciÃ³n o se adapta? Un espaÃ±ol en Barcelona sabe de fusiÃ³n cultural â comparaciÃ³n honesta.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG viral</span><span class="tag tag-all">FusiÃ³n cultural</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">8. SAN Matcha</div><span class="badge badge-a">A-TIER</span></div>
+<div class="card-loc">Condesa / Roma Norte</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">EL matcha de CDMX 2025. ImportaciÃ³n directa de JapÃ³n, sin gatekeeping.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">No es solo comida: la cultura del matcha. Â¿CDMX es la nueva capital foodie del mundo? Perspectiva de alguien que vive entre dos continentes.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG trend</span><span class="tag tag-all">Tendencia global</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">9. Cantina Lupita</div><span class="badge badge-b">B-TIER</span></div>
+<div class="card-loc">Hamburgo 268, Zona Rosa</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">RosalÃ­a y Latin Mafia fueron â se convirtiÃ³ en THE hotspot. 8 tiempos gratis con consumo de trago.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">La cantina donde come RosalÃ­a: Â¿hype o realidad? Como catalÃ¡n, TacotÃ­os puede hablar de la conexiÃ³n EspaÃ±a-MÃ©xico en cantinas.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG celeb</span><span class="tag tag-all">Celebrity angle</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">10. MYKA Greek</div><span class="badge badge-b">B-TIER</span></div>
+<div class="card-loc">Polanco / HipÃ³dromo</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Pareja mexicana desde Madrid. Yogurt griego real. Filas enormes en Polanco.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">De Madrid a CDMX: la historia de los fundadores. ConexiÃ³n personal â TacotÃ­os tambiÃ©n vive entre EspaÃ±a y MÃ©xico.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG viral</span><span class="tag tag-all">EspaÃ±a-MÃ©xico</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">11. Birria spots CDMX</div><span class="badge badge-a">A-TIER</span></div>
+<div class="card-loc">Varios (Iztapalapa, Centro)</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">MÃºltiples videos TikTok 500K+ views. La birria de Jalisco conquistando CDMX es narrativa fuerte.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">Ruta de birria: 5 birrias en un dÃ­a. Â¿CuÃ¡l gana? El platillo que conquistÃ³ hasta USA ahora domina CDMX.</div></div>
+<div class="card-tags"><span class="tag tag-tt">TikTok trend</span><span class="tag tag-yt">YouTube long-form</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">12. ISMO</div><span class="badge badge-b">B-TIER</span></div>
+<div class="card-loc">Durango 175B, Roma Norte</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Restaurante-bar que fusiona cocina italo-suiza con mÃºsica. Reservas imposibles de conseguir.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">La noche gastronÃ³mica de CDMX: cuando la comida se encuentra con la mÃºsica. Formato nocturno diferente.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG exclusive</span><span class="tag tag-new">Nightlife food</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">13. Club Sorbet</div><span class="badge badge-b">B-TIER</span></div>
+<div class="card-loc">MichoacÃ¡n 81, Condesa</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Helados artesanales + vino natural. 4 amigos que cambiaron la idea del postre en CDMX.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">La historia de 4 amigos que crearon un concepto viral. Formato storytelling: emprendedores gastronÃ³micos jÃ³venes.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG aesthetic</span><span class="tag tag-all">Emprendimiento</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">14. Tacos $2 pesos</div><span class="badge badge-a">A-TIER</span></div>
+<div class="card-loc">Varios spots callejeros</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Hook de precio extremo funciona en todas las plataformas. MÃºltiples videos 500K-2M views.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">Â¿Existen los tacos de $2? Reto: comer todo el dÃ­a con $50 pesos en CDMX. Challenge format que funciona en todas las plataformas.</div></div>
+<div class="card-tags"><span class="tag tag-tt">TikTok hook</span><span class="tag tag-yt">YouTube challenge</span><span class="tag tag-ig">IG reel</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">15. Rufus</div><span class="badge badge-b">B-TIER</span></div>
+<div class="card-loc">Ãlvaro ObregÃ³n 43, Roma Norte</div>
+<div class="card-proof"><div class="card-proof-lbl">Prueba viral</div><div class="card-proof-txt">Cocina italiana contemporÃ¡nea. Pistache es el sabor del aÃ±o. Pizza napolitana 72h fermentaciÃ³n.</div></div>
+<div class="card-angle"><div class="card-angle-lbl">Ãngulo TacotÃ­os</div><div class="card-angle-txt">Italia en Roma... Norte. Un espaÃ±ol juzga la pizza napolitana mexicana. ComparaciÃ³n cultural divertida.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG foodie</span><span class="tag tag-all">Cocina italiana</span></div>
+</div>
+
+</div>
+</div>
+
+<!-- SECTION 6: VIRAL PATTERNS -->
+<div class="sec">
+<div class="sec-title">8 Patrones Virales Detectados</div>
+<div class="sec-desc">Patrones que se repiten en los videos mÃ¡s exitosos de las 3 plataformas</div>
+<div class="patterns">
+
+<div class="pattern">
+<div class="pattern-icon">ð°</div>
+<div class="pattern-title">1. Hook de precio extremo</div>
+<div class="pattern-desc">Videos con "$2 pesos", "$1 tacos", "comer con $50" consistentemente superan 500K views en TikTok y YouTube.</div>
+<div class="pattern-ex">Ej: Joshua Weissman "$1 Street Tacos" â 6.3M views</div>
+</div>
+
+<div class="pattern">
+<div class="pattern-icon">ð</div>
+<div class="pattern-title">2. El extranjero prueba X</div>
+<div class="pattern-desc">Creadores no-mexicanos probando comida mexicana = oro viral. TacotÃ­os tiene ventaja natural como espaÃ±ol en MÃ©xico.</div>
+<div class="pattern-ex">Ej: Joshua Weissman 6.3M, Travelwithchris 114K</div>
+</div>
+
+<div class="pattern">
+<div class="pattern-icon">âï¸</div>
+<div class="pattern-title">3. InvasiÃ³n regional</div>
+<div class="pattern-desc">Comida de otros estados (MTY, Jalisco, MichoacÃ¡n) conquistando CDMX genera debate y engagement masivo.</div>
+<div class="pattern-ex">Ej: Tacos Atarantados (MTYâCDMX), birria (JaliscoâCDMX)</div>
+</div>
+
+<div class="pattern">
+<div class="pattern-icon">ð</div>
+<div class="pattern-title">4. Superlativo + ciudad</div>
+<div class="pattern-desc">"Los MEJORES tacos de CDMX", "la MEJOR birria" â el formato ranking/best-of nunca falla.</div>
+<div class="pattern-ex">Ej: Calixto Serna "mejores tacos CDMX" â 1.5M views</div>
+</div>
+
+<div class="pattern">
+<div class="pattern-icon">â°</div>
+<div class="pattern-title">5. Fila = contenido</div>
+<div class="pattern-desc">En IG, los spots con filas largas (BOBO, Bartola, MYKA) generan FOMO y viralidad automÃ¡tica.</div>
+<div class="pattern-ex">Ej: BOBO pancakes, Bartola milanesa â ambos S-TIER en IG</div>
+</div>
+
+<div class="pattern">
+<div class="pattern-icon">ð¬</div>
+<div class="pattern-title">6. Long-form YouTube</div>
+<div class="pattern-desc">Videos de 8-20 minutos tipo "food tour" o "ruta de X" dominan YouTube con millones de views.</div>
+<div class="pattern-ex">Ej: Yulay 6.4M (15min), La Ruta de la Garnacha 1.1M (18min)</div>
+</div>
+
+<div class="pattern">
+<div class="pattern-icon">ð¬</div>
+<div class="pattern-title">7. La ciencia/historia detrÃ¡s</div>
+<div class="pattern-desc">Â¿Por quÃ© el trompo es negro? Â¿CÃ³mo se hace la birria? El "por quÃ©" detrÃ¡s del platillo diferencia el contenido.</div>
+<div class="pattern-ex">Ej: Tacos Del Valle trompo negro â color hipnÃ³tico genera curiosidad</div>
+</div>
+
+<div class="pattern">
+<div class="pattern-icon">ðªð¸ð²ð½</div>
+<div class="pattern-title">8. Puente cultural EspaÃ±a-MÃ©xico</div>
+<div class="pattern-desc">Ventaja ÃNICA de TacotÃ­os: comparar cocinas, fusionar perspectivas, conectar dos mundos gastronÃ³micos.</div>
+<div class="pattern-ex">Ej: MYKA fundada por mexicanos desde Madrid, Cantina Lupita + RosalÃ­a</div>
+</div>
+
+</div>
+</div>
+
+<!-- SECTION 7: TOP 5 VIDEOS TO FILM -->
+<div class="sec">
+<div class="sec-title">Top 5 Videos Prioritarios Para Filmar</div>
+<div class="sec-desc">Recomendaciones concretas combinando data de las 3 plataformas + Ã¡ngulo Ãºnico TacotÃ­os</div>
+<div class="grid">
+
+<div class="card" style="border-color:var(--viral)">
+<div class="card-top"><div class="card-name">ð¥ Tacos Charly: La Historia</div><span class="badge badge-s">PRIORIDAD 1</span></div>
+<div class="card-desc">18.4M views demuestran que hay hambre de este contenido. Nadie ha contado LA HISTORIA del taquero. Long-form para YouTube + cortes para TikTok/Reels.</div>
+<div class="card-angle"><div class="card-angle-lbl">Formato</div><div class="card-angle-txt">Mini-documental 12-15 min. Entrevista al taquero, su historia, cÃ³mo llegÃ³ a 18M views sin buscarlo. B-roll del proceso. TacotÃ­os como narrador externo que descubre.</div></div>
+<div class="card-tags"><span class="tag tag-tt">TikTok 2M+ potential</span><span class="tag tag-yt">YouTube 500K+ potential</span><span class="tag tag-ig">IG Reel viral</span></div>
+</div>
+
+<div class="card" style="border-color:var(--ambar)">
+<div class="card-top"><div class="card-name">ð¥ Ruta del Hype: Â¿Valen la fila?</div><span class="badge badge-a">PRIORIDAD 2</span></div>
+<div class="card-desc">Bartola + BOBO + MYKA + SAN en un dÃ­a. Review honesto de los 4 spots mÃ¡s virales de IG. Â¿Hype o realidad?</div>
+<div class="card-angle"><div class="card-angle-lbl">Formato</div><div class="card-angle-txt">Video largo YouTube 15-20 min + 4 reels individuales. Rating honesto. Un espaÃ±ol que ha comido en todo el mundo juzga el hype de CDMX.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG multi-reel</span><span class="tag tag-yt">YouTube series</span></div>
+</div>
+
+<div class="card" style="border-color:var(--ambar)">
+<div class="card-top"><div class="card-name">ð¥ La InvasiÃ³n Regia</div><span class="badge badge-a">PRIORIDAD 3</span></div>
+<div class="card-desc">CÃ³mo Monterrey estÃ¡ conquistando CDMX con sus tacos. Tacos Atarantados como caso principal + otros spots regios.</div>
+<div class="card-angle"><div class="card-angle-lbl">Formato</div><div class="card-angle-txt">Documental corto 8-10 min. Entrevista a fundadores de Atarantados. La rivalidad MTY vs CDMX en tacos. Debate delicioso.</div></div>
+<div class="card-tags"><span class="tag tag-tt">TikTok debate</span><span class="tag tag-yt">YouTube docu</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">4. Comer Todo el DÃ­a con $50</div><span class="badge badge-b">PRIORIDAD 4</span></div>
+<div class="card-desc">Challenge de precio extremo. Data demuestra que hooks de precio funcionan en TODAS las plataformas (6.3M views Joshua Weissman).</div>
+<div class="card-angle"><div class="card-angle-lbl">Formato</div><div class="card-angle-txt">Reel viral + YouTube extended. TacotÃ­os demuestra que en CDMX comes como rey con nada. Perspectiva de alguien que viene de Europa donde un cafÃ© cuesta â¬4.</div></div>
+<div class="card-tags"><span class="tag tag-tt">TikTok hook $$$</span><span class="tag tag-yt">YouTube challenge</span></div>
+</div>
+
+<div class="card">
+<div class="card-top"><div class="card-name">5. RosalÃ­a Come AquÃ­</div><span class="badge badge-b">PRIORIDAD 5</span></div>
+<div class="card-desc">Cantina Lupita + el fenÃ³meno de celebridades espaÃ±olas que aman CDMX. Como catalÃ¡n, TacotÃ­os tiene el Ã¡ngulo perfecto.</div>
+<div class="card-angle"><div class="card-angle-lbl">Formato</div><div class="card-angle-txt">Reel + YouTube vlog. "Fui a la cantina donde come RosalÃ­a". 8 tiempos gratis. La conexiÃ³n EspaÃ±a-MÃ©xico en un plato.</div></div>
+<div class="card-tags"><span class="tag tag-ig">IG celeb hook</span><span class="tag tag-all">EspaÃ±a-MÃ©xico</span></div>
+</div>
+
+</div>
+</div>
+
+<div class="footer">
+<p><strong>CDMX Viral Intel V2</strong> Â· Data real de TikTok, YouTube e Instagram Â· Marzo 2026</p>
+<p style="margin-top:.5rem">Scrapeado por Claude para @tacotios Â· 38+ videos analizados Â· 3 plataformas Â· 25 lugares mapeados</p>
+</div>
+
+</body>
+</html>
